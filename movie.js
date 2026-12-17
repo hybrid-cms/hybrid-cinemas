@@ -9,9 +9,9 @@ async function loadMovie(){
  document.title=m.title+" | HYBRID CINEMAS";
  const poster=safeUrl(m.poster_url||""),rs=m.resolutions&&typeof m.resolutions==="object"?m.resolutions:{};
  const rows=["480p","720p","1080p","4K"].map(n=>{const u=safeUrl(rs[n]||"");return u?`<div class="resolution-row"><strong>${n}</strong><a href="${u}" target="_blank" rel="noopener noreferrer">DOWNLOAD HBDCMS ↓</a></div>`:`<div class="resolution-row unavailable"><strong>${n}</strong><span>Link not available</span></div>`}).join("");
- const main=safeUrl(m.watch_url||""),eps=Array.isArray(m.episodes)?m.episodes:[];
+ const eps=Array.isArray(m.episodes)?m.episodes:[];
  const episodes=eps.length?`<section class="detail-episodes"><h2>Episodes</h2>${eps.map(e=>{const u=safeUrl(e.url||"");return u?`<a class="episode-link" href="${u}" target="_blank" rel="noopener noreferrer"><span>${esc(e.season||"")} · ${esc(e.title||"Episode")}</span><b>OPEN ↗</b></a>`:""}).join("")}</section>`:"";
  root.className="detail-card";
- root.innerHTML=`<div>${poster?`<img class="detail-poster" src="${poster}" alt="${esc(m.title)} poster">`:`<div class="detail-poster detail-poster-placeholder">${esc(m.title)}</div>`}</div><div><p class="eyebrow">${esc(m.language||"")} · ${esc(m.release_year||"")}</p><h1>${esc(m.title)}</h1><p>${esc(m.description||"Movie details and authorized viewing links.")}</p><p class="meta">${esc(m.genre||"Film")}</p><section class="resolution-panel"><h2>Available Resolutions</h2><div class="resolution-list">${rows}</div></section>${main?`<a class="download-hybrid" href="${main}" target="_blank" rel="noopener noreferrer">MAIN VIEWING LINK ↗</a>`:""}${episodes}</div>`;
+ root.innerHTML=`<div>${poster?`<img class="detail-poster" src="${poster}" alt="${esc(m.title)} poster">`:`<div class="detail-poster detail-poster-placeholder">${esc(m.title)}</div>`}</div><div><p class="eyebrow">${esc(m.language||"")} · ${esc(m.release_year||"")}</p><h1>${esc(m.title)}</h1><p>${esc(m.description||"Movie details and authorized viewing links.")}</p><p class="meta">${esc(m.genre||"Film")}</p><section class="resolution-panel"><h2>HYBRID Download Links</h2><div class="resolution-list">${rows}</div></section>${episodes}</div>`;
 }
 loadMovie();
