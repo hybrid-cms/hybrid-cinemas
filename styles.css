@@ -44,7 +44,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#24151b 0,transparent 48%),#
 
 
 /* PREMIUM COLOR REFRESH — HYBRID CINEMAS */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
 :root{
  --bg:#090b18;--panel:#12162a;--gold:#f4c96b;--gold2:#ffe9b5;
  --muted:#aab1c8;--white:#f8f8ff;--accent:#8b5cf6;--cyan:#56d9e8;
@@ -205,4 +205,25 @@ footer a:hover{color:var(--cyan)}
  .resolution-row strong{font-size:21px;text-align:center}
  .resolution-row a{width:100%;min-height:52px;padding:14px 12px;font-size:14px}
  .resolution-row span{text-align:center;font-size:13px;padding:5px 0}
+}
+
+
+/* CONSISTENT CROSS-DEVICE THEME */
+:root{color-scheme:dark; background-color:#090b18}
+html,body{min-height:100%;background-color:#090b18}
+body{
+ background-image:
+ radial-gradient(ellipse at 8% 8%,#30205b66,transparent 34%),
+ radial-gradient(ellipse at 92% 25%,#07536b44,transparent 32%),
+ linear-gradient(135deg,#090b18 0%,#101126 48%,#0b1523 100%);
+ background-repeat:no-repeat;
+ background-attachment:scroll;
+ -webkit-text-size-adjust:100%;
+}
+input,select,textarea,button{color-scheme:dark;font-family:'Outfit',sans-serif}
+@media(prefers-color-scheme:light){
+ html,body{background-color:#090b18;color:#f8f8ff}
+}
+@media(max-width:800px){
+ body{background-image:linear-gradient(145deg,#090b18 0%,#101126 55%,#0b1523 100%);background-attachment:scroll}
 }
