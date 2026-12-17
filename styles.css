@@ -166,3 +166,43 @@ footer a:hover{color:var(--cyan)}
  nav{background:#101329;border:1px solid #8b5cf655;border-radius:12px;top:76px}
 }
 @media(max-width:420px){.poster{height:190px}.movie-grid{gap:13px}.movie-info{padding:12px}}
+
+
+/* HIGH VISIBILITY RESOLUTION DOWNLOADS — desktop and mobile */
+.resolution-panel{
+ margin-top:30px;padding:clamp(18px,3vw,28px);
+ border:1px solid #56d9e899;border-radius:18px;
+ background:linear-gradient(145deg,#101a32,#17132e);
+ box-shadow:0 12px 34px #0006,0 0 24px #56d9e811;
+}
+.resolution-panel h2{font-size:clamp(25px,3vw,32px);margin:0 0 18px}
+.resolution-list{display:grid;gap:13px}
+.resolution-row{
+ min-height:76px;display:flex;justify-content:space-between;align-items:center;
+ gap:16px;padding:14px 18px;margin:0;
+ border:1px solid #ffffff2a;border-radius:13px;
+ background:linear-gradient(100deg,#202047,#123445);
+}
+.resolution-row strong{font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:1.4px;color:#fff}
+.resolution-row a{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:48px;padding:12px 22px;border-radius:999px;
+ background:linear-gradient(100deg,#7c3aed,#a855f7 45%,#ec70ae);
+ color:#fff;font-family:'Space Grotesk',sans-serif;
+ font-size:13px;font-weight:800;letter-spacing:.6px;text-align:center;
+ box-shadow:0 7px 20px #8b5cf655;white-space:nowrap;
+ transition:transform .2s,box-shadow .2s;
+}
+.resolution-row a:hover{transform:translateY(-2px);box-shadow:0 10px 26px #8b5cf688;color:#fff}
+.resolution-row.unavailable{opacity:.72;background:#171a2a}
+.resolution-row.unavailable strong{color:#d4d7e8}
+.resolution-row span{font-size:13px;color:#b8bfd5}
+@media(max-width:700px){
+ .resolution-panel{padding:17px;margin-top:24px}
+ .resolution-panel h2{font-size:26px;margin-bottom:16px}
+ .resolution-list{gap:12px}
+ .resolution-row{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:15px;border-radius:12px}
+ .resolution-row strong{font-size:21px;text-align:center}
+ .resolution-row a{width:100%;min-height:52px;padding:14px 12px;font-size:14px}
+ .resolution-row span{text-align:center;font-size:13px;padding:5px 0}
+}
