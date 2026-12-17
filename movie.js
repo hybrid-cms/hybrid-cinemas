@@ -8,7 +8,7 @@ async function loadMovie(){
  if(error||!m){root.textContent="This movie is unavailable or has not been published.";return}
  document.title=m.title+" | HYBRID CINEMAS";
  const poster=safeUrl(m.poster_url||""),rs=m.resolutions&&typeof m.resolutions==="object"?m.resolutions:{};
- const rows=["480p","720p","1080p","4K"].map(n=>{const u=safeUrl(rs[n]||"");return u?`<div class="resolution-row"><strong>${n}</strong><a href="${u}" target="_blank" rel="noopener noreferrer">OPEN LINK ↗</a></div>`:`<div class="resolution-row unavailable"><strong>${n}</strong><span>Link not available</span></div>`}).join("");
+ const rows=["480p","720p","1080p","4K"].map(n=>{const u=safeUrl(rs[n]||"");return u?`<div class="resolution-row"><strong>${n}</strong><a href="${u}" target="_blank" rel="noopener noreferrer">DOWNLOAD HBDCMS ↓</a></div>`:`<div class="resolution-row unavailable"><strong>${n}</strong><span>Link not available</span></div>`}).join("");
  const main=safeUrl(m.watch_url||""),eps=Array.isArray(m.episodes)?m.episodes:[];
  const episodes=eps.length?`<section class="detail-episodes"><h2>Episodes</h2>${eps.map(e=>{const u=safeUrl(e.url||"");return u?`<a class="episode-link" href="${u}" target="_blank" rel="noopener noreferrer"><span>${esc(e.season||"")} · ${esc(e.title||"Episode")}</span><b>OPEN ↗</b></a>`:""}).join("")}</section>`:"";
  root.className="detail-card";
